@@ -8,8 +8,11 @@ class Program
     // Пример: балл 100, не защитили, сдали поздно → 100 − 20 − 10 = 70
     static int FinalScore(Work w)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        if (w.Score < 0) return 0;
+        int score = w.Score;
+        if (!w.Defended) score -= 20;
+        if (w.Late) score -= 10;
+        return Math.Max(0, score);
     }
 
     // 2) Балл команды team за день: среднее итоговых баллов (FinalScore) по всем заданиям tasks.
@@ -19,15 +22,25 @@ class Program
     // Пример: 100, 95 и 90 → 95
     static int DayScore(Work[] works, int team, int[] tasks)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        if (tasks.Length == 0) return 0;
+        int total = 0;
+        foreach (int task in tasks)
+            foreach (Work w in works)
+                if (w.Team == team && w.Task == task)
+                {
+                    total += FinalScore(w);
+                    break;
+                }
+        return (int)Math.Round((double)total / tasks.Length, MidpointRounding.AwayFromZero);
     }
 
     // 3) Оценка по баллу: 90 и выше → 5, 75–89 → 4, 50–74 → 3, ниже 50 → 2.
     static int Mark(int score)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        if (score >= 90) return 5;
+        if (score >= 75) return 4;
+        if (score >= 50) return 3;
+        return 2;
     }
 
     static void Main()
